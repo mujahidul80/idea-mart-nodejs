@@ -1,4 +1,4 @@
-# Next.js Full-Stack E-Commerce Platform
+# Idea Mart — Full-Stack Next.js E-Commerce Platform
 ### Modern • Scalable • SEO-Optimized • POS Integrated
 
 A premium, production-ready e-commerce solution built with the latest **Next.js 16** (App Router), **Prisma**, and **MySQL**. This platform features a high-performance storefront, a comprehensive admin dashboard, and a professional-grade Point of Sale (POS) system for in-store sales management.
@@ -49,8 +49,8 @@ A premium, production-ready e-commerce solution built with the latest **Next.js 
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/imranbru99/Next.js-Full-Stack-E-Commerce-Platform-Modern-Scalable-SEO-Optimized-.git](https://github.com/imranbru99/Next.js-Full-Stack-E-Commerce-Platform-Modern-Scalable-SEO-Optimized-.git)
-    cd Next.js-Full-Stack-E-Commerce-Platform-Modern-Scalable-SEO-Optimized-
+    git clone https://github.com/mujahidul80/idea-mart-nodejs.git
+    cd idea-mart-nodejs
     ```
 
 2.  **Install dependencies:**
@@ -106,13 +106,15 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 
 ## 👨‍💻 Developed By
 
-**Imran Ahmed** *Senior Full-Stack Developer | 9+ Years Experience* Specializing in AI-Driven Solutions, Scalable E-Commerce Architectures, and Modern Web Systems.
+**Md Mujahidul Islam** — *Packaging Designer • Graphic Designer • Creative Web & Game Developer*
 
 ---
 
-### 🛠️ NEED A FIX? CONTACT ME:
-* 🌐 **Portfolio:** [imrandev.space](https://imrandev.space)
-* 📧 **Email:** [me@imrandev.space](mailto:me@imrandev.space)
-* 📞 **WhatsApp:** [+8801576918420](https://wa.me/8801576918420)
+### 🛠️ CONTACT ME:
+* 🌐 **Portfolio / Blog:** [mujahidulib.blogspot.com](https://mujahidulib.blogspot.com)
+* 🎨 **Behance:** [behance.net/mujahidulib](https://www.behance.net/mujahidulib)
+* 📧 **Email:** [mdmujahidul31@gmail.com](mailto:mdmujahidul31@gmail.com)
+* 📞 **WhatsApp:** [+8801571432927](https://wa.me/8801571432927)
+* ✈️ **Telegram:** [@failuretm](https://t.me/failuretm)
 
-**Note:** This platform was specifically designed to bridge the gap between online digital storefronts and physical retail management through a unified real-time database.
+**Note:** This platform was built to bridge the gap between online digital storefronts and physical retail management through a unified real-time database.
