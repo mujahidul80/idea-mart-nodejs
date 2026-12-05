@@ -39,15 +39,29 @@ A premium, production-ready e-commerce solution built with the latest **Next.js 
 
 ---
 
+## 📦 Pre-Loaded Demo Data & Credentials
+
+This repository works out-of-the-box in **both** full MySQL mode and database-less Vercel demo mode:
+* **100 Real-Image Products** across **15 Categories & Subcategories** (with variants & stock)
+* **8 Hero Slider Banners** & **Flash Deals** countdown section
+* **3 Published Blog Posts** (`/blog`) & **Payment Methods** (Cash on Delivery, bKash, Nagad)
+* **Full MySQL ZIP Package:** Download the standalone MySQL-ready ZIP from [Releases (v1.0.0)](https://github.com/mujahidul80/idea-mart-nodejs/releases/tag/v1.0.0)
+
+### 🔐 Demo Admin Login (`/login` → `/admin/dashboard`)
+* **Email:** `admin@gmail.com`
+* **Password:** `admin`
+
+---
+
 ## 📦 Getting Started
 
 ### Prerequisites
 * Node.js 18+ 
-* MySQL Database (Laragon, XAMPP, or Cloud)
+* MySQL Database (XAMPP, Laragon, or Cloud — *optional for Demo Mode*)
 
 ### Installation
 
-1.  **Clone the repository:**
+1.  **Clone the repository (or download the [v1.0.0 ZIP](https://github.com/mujahidul80/idea-mart-nodejs/releases/tag/v1.0.0)):**
     ```bash
     git clone https://github.com/mujahidul80/idea-mart-nodejs.git
     cd idea-mart-nodejs
@@ -55,46 +69,56 @@ A premium, production-ready e-commerce solution built with the latest **Next.js 
 
 2.  **Install dependencies:**
     ```bash
-    npm install
+    npm install --legacy-peer-deps
     ```
 
-3.  **Configure Environment Variables:**
-    Create a `.env` file in the root directory and add your credentials:
+3.  **Configure Environment Variables (Optional for Demo Mode):**
+    Create a `.env` file in the root directory for full MySQL persistence:
     ```env
     DATABASE_URL="mysql://username:password@localhost:3306/your_db_name"
     NEXTAUTH_SECRET="your_secret_key"
     NEXTAUTH_URL="http://localhost:3000"
+    NEXT_PUBLIC_APP_URL="http://localhost:3000"
     ```
+    *(If `DATABASE_URL` is omitted, the app automatically runs in JSON Demo Mode using `lib/demo-data.json`.)*
 
-4.  **Sync Database Schema:**
+4.  **Sync Database Schema (when using MySQL):**
     ```bash
     npx prisma generate
     npx prisma db push
     ```
 
-5.  **Run the development server:**
+5.  **Run the server:**
     ```bash
     npm run dev
+    # or for production:
+    npm run build
+    npm run start
     ```
 
 ---
 
 ## 📁 Database Architecture
 
-The core logic handles complex relational data:
+The core logic handles complex relational data (`lib/prisma.ts` automatically switches between **MySQL via Prisma** and **JSON Demo Mode** via `lib/demo-prisma.ts`):
 * **Product:** Master record containing global stock, SEO tags, and base pricing.
 * **Variant:** Specific SKU records for Color/Size combinations with independent inventory.
 * **Order/OrderItem:** Relational tracking of sales linked directly to specific variants.
-* **StoreSettings:** Global configuration model for branding and store-wide rules.
+* **StoreSettings:** Global configuration model for branding, shipping charges, and store-wide rules.
 
 ---
 
 ## 🚢 Deployment (Vercel)
 
-1.  Connect your GitHub repository to **Vercel**.
-2.  Add the `DATABASE_URL` to Environment Variables.
-3.  The `postinstall` script in `package.json` ensures `prisma generate` runs on every deploy.
-4.  Standard Build Command: `npm run build`.
+### Option A: Zero-Database Demo Deploy (Instant)
+1. Connect `mujahidul80/idea-mart-nodejs` to **Vercel**.
+2. Add `NEXTAUTH_SECRET` (any random string) in Environment Variables.
+3. Click **Deploy** — `vercel.json` handles `npm install --legacy-peer-deps` and runs `prisma generate && next build` automatically.
+
+### Option B: Full Production MySQL Deploy
+1. Create a cloud MySQL database (TiDB Cloud, Aiven, Railway, or AWS RDS) and run `npx prisma db push`.
+2. Add `DATABASE_URL`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, and `NEXT_PUBLIC_APP_URL` in Vercel Environment Variables.
+3. Redeploy to switch automatically to full MySQL persistence.
 
 ---
 
